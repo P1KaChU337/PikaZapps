@@ -89,6 +89,8 @@ if (typeof window === 'undefined') {
     // затем ПКМ по своему профилю → «Копировать ID пользователя».
     // Для живого статуса нужно один раз зайти на сервер Lanyard: https://discord.gg/lanyard
     discordId: '566193867611701289',
+    // «Луна» (idle) стоит постоянно — показываем её как «в сети»
+    idleAsOnline: true,
     // Код GoatCounter (статистика без cookie): регистрация на goatcounter.com,
     // код — это поддомен, например 'pzapps' для https://pzapps.goatcounter.com
     goatcounter: 'pzapps',
@@ -485,7 +487,8 @@ if (typeof window === 'undefined') {
       return custom ? custom.state : '';
     };
     const render = (d) => {
-      const st = d.discord_status || 'offline';
+      let st = d.discord_status || 'offline';
+      if (st === 'idle' && SITE_CONFIG.idleAsOnline) st = 'online';
       const act = activityText(d);
       if (presence) {
         presence.hidden = false;
