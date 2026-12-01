@@ -21,7 +21,11 @@
   <!-- Open Graph -->
   <meta property="og:title" content="PikaZapps — проекты xSEnK0.sh" />
   <meta property="og:description" content="Витрина проектов xSEnK0.sh: Discord/Telegram боты, утилиты, Minecraft разработки, веб-инструменты." />
-  <meta property="og:image" content="https://www.pzapps.uz/assets/img/hero-960.webp" />
+  <meta property="og:image" content="https://www.pzapps.uz/assets/img/og.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="xSEnK0.sh — портфолио PikaZapps, www.pzapps.uz" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.pzapps.uz/" />
   <link rel="canonical" href="https://www.pzapps.uz/" />
@@ -31,7 +35,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="PikaZapps — проекты xSEnK0.sh" />
   <meta name="twitter:description" content="Инструменты, боты, Minecraft проекты, Node.js и Lua разработки." />
-  <meta name="twitter:image" content="https://www.pzapps.uz/assets/img/hero-960.webp" />
+  <meta name="twitter:image" content="https://www.pzapps.uz/assets/img/og.jpg" />
 
   <!-- Favicon -->
   <link rel="icon" href="assets/favicon.png" type="image/png" />
@@ -143,7 +147,7 @@
         <dl class="readout mono" data-boot style="--i:6">
           <div class="readout__cell">
             <dt>status</dt>
-            <dd><span class="pulse" aria-hidden="true"></span> online</dd>
+            <dd id="hero-status"><span class="pulse" aria-hidden="true"></span> <span class="hero-status__text">online</span></dd>
           </div>
           <div class="readout__cell">
             <dt>host</dt>
@@ -179,7 +183,7 @@
 
         <div class="about">
           <figure class="about__avatar frame reveal">
-            <img src="assets/img/fox.webp" alt="Неоновая low-poly лиса, аватар xSEnK0.sh" width="800" height="800" loading="lazy" decoding="async" />
+            <img src="assets/img/fox-800.webp" alt="Неоновая low-poly лиса, аватар xSEnK0.sh" width="800" height="800" loading="lazy" decoding="async" />
             <figcaption class="frame__cap mono">id: xSEnK0.sh · ex P1KaChU337 / Senko__</figcaption>
           </figure>
 
@@ -214,7 +218,7 @@
 
     <!-- ===== Фото-полоса 1 ===== -->
     <figure class="band" aria-label="Неоновая улица ночью под дождём">
-      <img class="band__img" src="assets/img/photos/city3.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async" />
+      <img class="band__img" src="assets/img/photos/city3.webp" alt="" width="1920" height="804" loading="lazy" decoding="async" />
       <figcaption class="container band__inner">
         <span class="band__meta mono">35.69°N 139.70°E <span class="accent">//</span> rain.exe</span>
         <p class="band__text">автоматизирую всё,<br />что <span class="hl">движется</span></p>
@@ -246,7 +250,7 @@
           </ul>
 
           <figure class="skills__art frame reveal">
-            <img src="assets/img/stack.png" alt="Неоновая печатная плата с чипом xS" width="1200" height="900" loading="lazy" decoding="async" />
+            <img src="assets/img/stack.webp" alt="Неоновая печатная плата с чипом xS" width="1200" height="900" loading="lazy" decoding="async" />
             <figcaption class="frame__cap mono">pcb: PZ-337 · rev 2026</figcaption>
           </figure>
         </div>
@@ -271,10 +275,21 @@
         </div>
 
         <ul class="projects">
-          <li class="proj reveal" data-status="dropped" id="project-nw">
-            <figure class="proj__cover"><img src="assets/img/teamnw.png" alt="Обложка NW Team Bot: щит NW и сообщения на орбите" width="960" height="600" loading="lazy" decoding="async" /></figure>
+          <li class="proj reveal" data-status="release" data-repo="cachyos-my-kde-theme">
+            <figure class="proj__cover"><img src="assets/img/kde-theme.webp" alt="Рабочий стол KDE Plasma с темой Senko: сакура, терминал с fastfetch, док" width="1280" height="800" loading="lazy" decoding="async" /></figure>
             <div class="proj__body">
-              <p class="proj__meta mono"><span class="proj__idx">P.01</span><span class="status status--dropped">брошено</span></p>
+              <p class="proj__meta mono"><span class="proj__idx">P.01</span><span class="status status--release">в релизе</span></p>
+              <h3 class="proj__title">cachyos-my-kde-theme</h3>
+              <p class="proj__desc">Моё оформление KDE Plasma 6 на CachyOS: свои виджеты (системный монитор, плеер, часы, режимы Lenovo Legion), эффекты KWin для плавных окон и меню, живые обои с паузой под окнами и в играх, визуализатор CAVA по краям экрана. Ставится одним скриптом.</p>
+              <ul class="tags mono"><li>QML</li><li>KDE Plasma 6</li><li>KWin</li><li>Python</li><li>Bash</li><li>Linux</li></ul>
+            </div>
+            <a class="proj__link mono" href="https://github.com/P1KaChU337/cachyos-my-kde-theme" target="_blank" rel="noopener">github ↗</a>
+          </li>
+
+          <li class="proj reveal" data-status="dropped" id="project-nw">
+            <figure class="proj__cover"><img src="assets/img/teamnw.webp" alt="Обложка NW Team Bot: логотип клана Team NW" width="960" height="540" loading="lazy" decoding="async" /></figure>
+            <div class="proj__body">
+              <p class="proj__meta mono"><span class="proj__idx">P.02</span><span class="status status--dropped">брошено</span></p>
               <h3 class="proj__title">NW Team Bot</h3>
               <p class="proj__desc">Discord↔Telegram бот для сообщества NW: приветствия, автоприём в клан, анкеты для новичков, модерация, полное логирование и синхронизация сообщений между платформами. Разработка прекращена так как клан распался.</p>
               <ul class="tags mono"><li>JavaScript</li><li>Node.js</li><li>Telegram Bot API</li><li>Discord.js</li></ul>
@@ -282,32 +297,32 @@
             <a class="proj__link mono" href="https://discord.gg/xSc6YKPMWx" target="_blank" rel="noopener">discord ↗</a>
           </li>
 
-          <li class="proj reveal" data-status="release" id="project-las">
-            <figure class="proj__cover"><img src="assets/img/lass.jpg" alt="Обложка Live Audio Stream: аудиоспектр и табло ON AIR" width="960" height="600" loading="lazy" decoding="async" style="height:190%;"/></figure>
+          <li class="proj reveal" data-status="release" id="project-las" data-repo="Live-Audio-Stream">
+            <figure class="proj__cover"><img src="assets/img/lass.webp" alt="Live Audio Stream: веб-панель управления радио" width="760" height="972" loading="lazy" decoding="async" style="height:190%;"/></figure>
             <div class="proj__body">
-              <p class="proj__meta mono"><span class="proj__idx">P.02</span><span class="status status--release">в релизе</span></p>
+              <p class="proj__meta mono"><span class="proj__idx">P.03</span><span class="status status--release">в релизе</span></p>
               <h3 class="proj__title">Live Audio Stream</h3>
-              <p class="proj__desc">Онлайн-радио для mp3, переписанное с нуля: сервер и клиент переехали с Electron на веб-стек и стабильно держат несколько слушателей одновременно. Репозиторий откроется после релиза.</p>
-              <ul class="tags mono"><li>Node.js</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>nginx</li></ul>
+              <p class="proj__desc">Node.js-сервер онлайн-радио: стримит MP3 через FFmpeg сразу нескольким слушателям. Очередь с автопереходом, загрузка треков перетаскиванием, живой дашборд (трек, прогресс, аптайм, слушатели) и REST API. Пришёл на смену Electron-версии.</p>
+              <ul class="tags mono"><li>Node.js</li><li>Express</li><li>FFmpeg</li><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
             </div>
             <a class="proj__link mono" href="https://github.com/P1KaChU337/Live-Audio-Stream" target="_blank" rel="noopener">github ↗</a>
           </li>
 
-          <li class="proj reveal" data-status="release">
-            <figure class="proj__cover"><img src="assets/img/reactor.png" alt="Обложка Reactor Control: активная зона реактора и датчик" width="960" height="600" loading="lazy" decoding="async" /></figure>
+          <li class="proj reveal" data-status="release" data-repo="Reactor-Control-for-OpenComputers">
+            <figure class="proj__cover"><img src="assets/img/reactor-v2.webp" alt="Reactor Control v2: главный экран с шестью реакторами" width="1280" height="800" loading="lazy" decoding="async" /></figure>
             <div class="proj__body">
-              <p class="proj__meta mono"><span class="proj__idx">P.03</span><span class="status status--release">в релизе</span></p>
+              <p class="proj__meta mono"><span class="proj__idx">P.04</span><span class="status status--release">в релизе</span></p>
               <h3 class="proj__title">Reactor Control for OpenComputers</h3>
-              <p class="proj__desc">Система управления ядерным реактором на OpenComputers для Minecraft-сервера MCSkill / Enthusiasm.</p>
+              <p class="proj__desc">Мониторинг, управление и защита реакторного комплекса для McSkill HiTech 1.12.2. v2: установка и обновление одной командой, защита по буферу хладагента и уровню в МЭ, журнал, светлая и тёмная темы, текстовый режим и чат-команды. Соавтор идеи и дизайна: oGoOgO.</p>
               <ul class="tags mono"><li>Lua</li><li>OpenComputers API</li><li>Minecraft</li></ul>
             </div>
             <a class="proj__link mono" href="https://github.com/P1KaChU337/Reactor-Control-for-OpenComputers" target="_blank" rel="noopener">github ↗</a>
           </li>
 
-          <li class="proj reveal" data-status="release">
-            <figure class="proj__cover"><img src="assets/img/autovote.webp" alt="Обложка Auto Voting: сетка отмеченных голосов и курсор" width="960" height="600" loading="lazy" decoding="async" /></figure>
+          <li class="proj reveal" data-status="release" data-repo="Auto-Voting-for-McSkill-by-P1KaChU337">
+            <figure class="proj__cover"><img src="assets/img/autovote-cover.webp" alt="Иконка расширения Auto Voting for McSkill" width="960" height="600" loading="lazy" decoding="async" /></figure>
             <div class="proj__body">
-              <p class="proj__meta mono"><span class="proj__idx">P.04</span><span class="status status--release">в релизе</span></p>
+              <p class="proj__meta mono"><span class="proj__idx">P.05</span><span class="status status--release">в релизе</span></p>
               <h3 class="proj__title">Auto Voting for McSkill</h3>
               <p class="proj__desc">Браузерное расширение, которое само голосует за сервер McSkill.</p>
               <ul class="tags mono"><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Browser Extension</li></ul>
@@ -315,10 +330,10 @@
             <a class="proj__link mono" href="https://github.com/P1KaChU337/Auto-Voting-for-McSkill-by-P1KaChU337" target="_blank" rel="noopener">github ↗</a>
           </li>
 
-          <li class="proj reveal" data-status="release">
+          <li class="proj reveal" data-status="release" data-repo="Live-Audio-Stream-Server-MCSkill">
             <figure class="proj__cover"><img src="assets/img/lasserver.webp" alt="Обложка Live Audio Stream Server: атом Electron и звуковая волна" width="960" height="600" loading="lazy" decoding="async" /></figure>
             <div class="proj__body">
-              <p class="proj__meta mono"><span class="proj__idx">P.05</span><span class="status status--release">в релизе · eol</span></p>
+              <p class="proj__meta mono"><span class="proj__idx">P.06</span><span class="status status--release">в релизе · eol</span></p>
               <h3 class="proj__title">Live Audio Stream Server MCSkill</h3>
               <p class="proj__desc">Electron-сервер онлайн-радио для MCSkill. Поддержка завершена на v1.2.2, ему на смену пришёл Live Audio Stream.</p>
               <ul class="tags mono"><li>Electron</li><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
@@ -326,10 +341,10 @@
             <a class="proj__link mono" href="https://github.com/P1KaChU337/Live-Audio-Stream-Server-MCSkill" target="_blank" rel="noopener">github ↗</a>
           </li>
 
-          <li class="proj reveal" data-status="dropped">
+          <li class="proj reveal" data-status="dropped" data-repo="Looniee">
             <figure class="proj__cover"><img src="assets/img/looniee.webp" alt="Обложка Looniee: неоновый полумесяц и команды бота" width="960" height="600" loading="lazy" decoding="async" /></figure>
             <div class="proj__body">
-              <p class="proj__meta mono"><span class="proj__idx">P.06</span><span class="status status--dropped">брошено</span></p>
+              <p class="proj__meta mono"><span class="proj__idx">P.07</span><span class="status status--dropped">брошено</span></p>
               <h3 class="proj__title">Looniee Discord Bot</h3>
               <p class="proj__desc">Многофункциональный Discord-бот с утилитами и развлекательными командами.</p>
               <ul class="tags mono"><li>JavaScript</li><li>Node.js</li><li>Discord.js</li><li>DBM</li></ul>
@@ -340,7 +355,7 @@
           <li class="proj reveal" data-status="dropped">
             <figure class="proj__cover"><img src="assets/img/bridge.webp" alt="Обложка Discord-Telegram Bridge: мост между узлами DC и TG" width="960" height="600" loading="lazy" decoding="async" /></figure>
             <div class="proj__body">
-              <p class="proj__meta mono"><span class="proj__idx">P.07</span><span class="status status--dropped">брошено</span></p>
+              <p class="proj__meta mono"><span class="proj__idx">P.08</span><span class="status status--dropped">брошено</span></p>
               <h3 class="proj__title">Discord-Telegram Bridge</h3>
               <p class="proj__desc">Мост для пересылки сообщений между Discord и Telegram. Стал основой для NW Team Bot.</p>
               <ul class="tags mono"><li>JavaScript</li><li>Node.js</li><li>Telegram Bot API</li><li>Discord.js</li></ul>
@@ -349,9 +364,9 @@
           </li>
 
           <li class="proj reveal" data-status="dropped">
-            <figure class="proj__cover"><img src="assets/img/casik.png" alt="Обложка казино для OpenComputers: барабаны 777 и игральная кость" width="960" height="600" loading="lazy" decoding="async" /></figure>
+            <figure class="proj__cover"><img src="assets/img/casik.webp" alt="Казино Kairos Casino для OpenComputers: экран авторизации" width="960" height="601" loading="lazy" decoding="async" /></figure>
             <div class="proj__body">
-              <p class="proj__meta mono"><span class="proj__idx">P.08</span><span class="status status--dropped">брошено</span></p>
+              <p class="proj__meta mono"><span class="proj__idx">P.09</span><span class="status status--dropped">брошено</span></p>
               <h3 class="proj__title">Казино для OpenComputers</h3>
               <p class="proj__desc">Мини-игры на выигрыш для Minecraft с регистрацией, авторизацией и лицензированием.</p>
               <ul class="tags mono"><li>Lua</li><li>OpenComputers API</li><li>Minecraft</li></ul>
@@ -579,12 +594,13 @@
               <span class="contact__handle mono">@sh1zurz</span><span class="contact__arrow" aria-hidden="true">↗</span>
             </a>
           </li>
-          <li class="reveal">
+          <li class="reveal contact-item contact-item--discord">
             <a class="contact" href="https://discord.com/users/p1kachu337" target="_blank" rel="noopener" aria-label="Discord: p1kachu337">
               <img src="assets/discord-logo.png" alt="" width="36" height="36" loading="lazy" />
               <span class="contact__name">Discord</span><span class="contact__dots" aria-hidden="true"></span>
-              <span class="contact__handle mono">p1kachu337</span><span class="contact__arrow" aria-hidden="true">↗</span>
+              <span class="contact__handle mono">p1kachu337<span class="contact__presence" hidden></span></span><span class="contact__arrow" aria-hidden="true">↗</span>
             </a>
+            <button class="contact__copy mono" type="button" data-copy="p1kachu337" aria-label="Скопировать ник Discord p1kachu337">копировать</button>
           </li>
           <li class="reveal">
             <a class="contact" href="https://vk.com/p1kachu337" target="_blank" rel="noopener" aria-label="ВКонтакте: p1kachu337">
@@ -617,7 +633,7 @@
     <div class="container footer__inner mono">
       <img class="footer__logo" src="assets/pz_icon.png" alt="PikaZapps" width="69" height="52" loading="lazy" />
       <p>© <span id="year">2026</span> PikaZapps <span class="muted">by</span> xSEnK0.sh</p>
-      <p class="muted footer__host"><span class="www">www.</span>pzapps.uz · github pages · <a class="link" href="assets/img/photos/CREDITS.md">фото: CC0 / PD</a></p>
+      <p class="muted footer__host"><span class="www">www.</span>pzapps.uz · github pages<span class="footer__visits" id="visits" hidden></span></p>
     </div>
   </footer>
 

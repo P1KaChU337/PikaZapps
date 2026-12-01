@@ -822,6 +822,35 @@ b { font-weight: 600; color: var(--text); }
 .contact .contact__logo--boosty { width: 48px; height: 48px; margin: -6px; filter: drop-shadow(0 0 6px rgba(249, 115, 22, .45)); }
 @media (max-width: 480px) { .contact__dots { display: none; } .contact__handle { margin-left: auto; font-size: .75rem; } }
 
+/* живые данные GitHub на карточке */
+.proj__meta { flex-wrap: wrap; }
+.proj__live { color: var(--text-mute); font-size: .7rem; }
+.proj__live::before { content: '●'; margin-right: 6px; color: var(--ok); font-size: .6rem; vertical-align: .1em; }
+
+/* Discord: кнопка копирования ника и живой статус */
+.contact-item { position: relative; }
+.contact-item--discord .contact { padding-right: 132px; }
+.contact__copy {
+  position: absolute; right: 44px; top: 50%; transform: translateY(-50%); z-index: 2;
+  min-height: 32px; padding: 0 10px; cursor: pointer;
+  font-size: .68rem; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--text-dim); background: rgba(21, 16, 42, .85); border: 1px solid var(--line-strong);
+  transition: color var(--t), border-color var(--t), background var(--t);
+}
+.contact__copy:hover { color: #fff; border-color: var(--neon); }
+.contact__copy.is-done { color: var(--ok); border-color: var(--ok); }
+.contact__presence { color: var(--text-mute); }
+.contact__presence.is-online { color: var(--ok); }
+.contact__presence.is-idle { color: var(--warn); }
+.contact__presence.is-dnd { color: #ff5f87; }
+@media (max-width: 480px) {
+  .contact-item--discord .contact { padding-right: 8px; flex-wrap: wrap; }
+  .contact__copy { position: static; transform: none; margin: 0 0 14px 60px; }
+}
+#hero-status[data-status="idle"] .pulse { background: var(--warn); }
+#hero-status[data-status="dnd"] .pulse { background: #ff5f87; }
+#hero-status[data-status="offline"] .pulse { background: var(--text-mute); animation: none; }
+
 /* ---------- 15. Footer и «Наверх» ---------- */
 .footer { border-top: 1px solid var(--line-strong); background: rgba(7, 5, 15, .8); padding: 24px 0 32px; }
 .footer__inner { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; font-size: .8rem; }
