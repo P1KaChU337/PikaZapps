@@ -52,7 +52,15 @@ if (typeof window === 'undefined') {
     if (!file.startsWith(ROOT + path.sep)) return send(res, 403, 'Forbidden');
 
     fs.stat(file, (err, stat) => {
-      if (err || !stat.isFile()) return send(res, 404, 'Not Found');
+      if (err || !stat.isFile()) {
+        // как на GitHub Pages: для несуществующего адреса отдаём свою страницу 404.html
+        const page404 = path.join(ROOT, '404.html');
+        return fs.readFile(page404, (e404, body) => {
+          if (e404) return send(res, 404, 'Not Found');
+          res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+          res.end(req.method === 'HEAD' ? undefined : body);
+        });
+      }
       const ext = path.extname(file).toLowerCase();
       res.writeHead(200, {
         'Content-Type': TYPES[ext] || 'application/octet-stream',
@@ -72,6 +80,21 @@ if (typeof window === 'undefined') {
   const $$ = (s, root = document) => [...root.querySelectorAll(s)];
   const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   const reducedMotion = () => motionQuery.matches;
+
+  /* =================================================================
+     НАСТРОЙКИ САЙТА — заполните, чтобы включить функции (пустое = выключено)
+     ================================================================= */
+  const SITE_CONFIG = {
+    // Discord ID (число, не ник): Discord → Настройки → Расширенные → «Режим разработчика»,
+    // затем ПКМ по своему профилю → «Копировать ID пользователя».
+    // Для живого статуса нужно один раз зайти на сервер Lanyard: https://discord.gg/lanyard
+    discordId: '',
+    // Код GoatCounter (статистика без cookie): регистрация на goatcounter.com,
+    // код — это поддомен, например 'pzapps' для https://pzapps.goatcounter.com
+    goatcounter: '',
+    // Владелец репозиториев для живых данных на карточках проектов
+    githubUser: 'P1KaChU337',
+  };
   /** Вызвать cb, когда заставка закончилась (класс is-booted на <html>) */
   const whenBooted = (cb) => {
     const root = document.documentElement;
@@ -380,6 +403,131 @@ if (typeof window === 'undefined') {
       if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) show(index + (dx < 0 ? 1 : -1));
       else if (dy > 90 && Math.abs(dy) > Math.abs(dx)) close(); // смахнуть вниз — закрыть
     }, { passive: true });
+  })();
+
+  /* ---------- Живые данные GitHub на карточках проектов (без звёзд) ---------- */
+  (() => {
+    const cards = $$('.proj[data-repo]');
+    if (!cards.length || !SITE_CONFIG.githubUser) return;
+    const TTL = 6 * 60 * 60 * 1000; // кэш 6 ч: у GitHub лимит 60 запросов в час на посетителя
+    const rtf = new Intl.RelativeTimeFormat('ru', { numeric: 'auto' });
+    const ago = (iso) => {
+      const diff = (new Date(iso) - Date.now()) / 1000;
+      const steps = [['year', 31536000], ['month', 2592000], ['week', 604800], ['day', 86400], ['hour', 3600], ['minute', 60]];
+      for (const [unit, sec] of steps) if (Math.abs(diff) >= sec) return rtf.format(Math.trunc(diff / sec), unit);
+      return 'только что';
+    };
+    const load = async (repo) => {
+      const key = `pz-gh:${repo}`;
+      try {
+        const cached = JSON.parse(localStorage.getItem(key) || 'null');
+        if (cached && Date.now() - cached.t < TTL) return cached.d;
+      } catch (e) { /* localStorage может быть недоступен */ }
+      const res = await fetch(`https://api.github.com/repos/${SITE_CONFIG.githubUser}/${repo}`, { headers: { Accept: 'application/vnd.github+json' } });
+      if (!res.ok) throw new Error(res.status);
+      const j = await res.json();
+      const d = { pushed: j.pushed_at, lang: j.language };
+      try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), d })); } catch (e) {}
+      return d;
+    };
+    const io = new IntersectionObserver((entries, obs) => {
+      entries.forEach(async (e) => {
+        if (!e.isIntersecting) return;
+        obs.unobserve(e.target);
+        try {
+          const d = await load(e.target.dataset.repo);
+          if (!d.pushed) return;
+          const meta = $('.proj__meta', e.target);
+          const live = document.createElement('span');
+          live.className = 'proj__live';
+          live.title = `Последний push: ${new Date(d.pushed).toLocaleString('ru-RU')}`;
+          live.textContent = `обновлён ${ago(d.pushed)}${d.lang ? ` · ${d.lang}` : ''}`;
+          meta.append(live);
+        } catch (err) { /* нет сети или лимит GitHub — просто без живых данных */ }
+      });
+    }, { rootMargin: '200px' });
+    cards.forEach((c) => io.observe(c));
+  })();
+
+  /* ---------- Копирование ника Discord ---------- */
+  $$('.contact__copy').forEach((btn) => {
+    const label = btn.textContent;
+    btn.addEventListener('click', async () => {
+      const text = btn.dataset.copy;
+      let ok = false;
+      try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+        const ta = document.createElement('textarea'); // запасной вариант для старых браузеров
+        ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.append(ta); ta.select();
+        try { ok = document.execCommand('copy'); } catch (e2) {}
+        ta.remove();
+      }
+      btn.textContent = ok ? 'скопировано ✓' : 'не вышло';
+      btn.classList.toggle('is-done', ok);
+      setTimeout(() => { btn.textContent = label; btn.classList.toggle('is-done', false); }, 1800);
+    });
+  });
+
+  /* ---------- Discord-статус через Lanyard ---------- */
+  (() => {
+    const id = SITE_CONFIG.discordId;
+    if (!/^\d{15,21}$/.test(id)) return;
+    const presence = $('.contact-item--discord .contact__presence');
+    const discordLink = $('.contact-item--discord .contact');
+    const hero = $('#hero-status');
+    if (discordLink) discordLink.href = `https://discord.com/users/${id}`;
+    const LABEL = { online: 'в сети', idle: 'отошёл', dnd: 'не беспокоить', offline: 'не в сети' };
+    const activityText = (d) => {
+      if (d.listening_to_spotify && d.spotify) return `слушает ${d.spotify.song} — ${d.spotify.artist}`;
+      const act = (d.activities || []).find((a) => a.type === 0); // «Играет в …»
+      if (act) return `играет в ${act.name}`;
+      const custom = (d.activities || []).find((a) => a.type === 4 && a.state);
+      return custom ? custom.state : '';
+    };
+    const render = (d) => {
+      const st = d.discord_status || 'offline';
+      const act = activityText(d);
+      if (presence) {
+        presence.hidden = false;
+        presence.className = `contact__presence is-${st}`;
+        presence.textContent = ` · ${LABEL[st] || st}${act ? ` · ${act}` : ''}`;
+      }
+      if (hero) {
+        hero.dataset.status = st;
+        $('.hero-status__text', hero).textContent = `${st}${act ? ` · ${act}` : ''}`;
+      }
+    };
+    const poll = async () => {
+      if (document.hidden) return;
+      try {
+        const res = await fetch(`https://api.lanyard.rest/v1/users/${id}`);
+        const j = await res.json();
+        if (j.success) render(j.data);
+      } catch (e) { /* Lanyard недоступен — оставляем как есть */ }
+    };
+    poll();
+    setInterval(poll, 60000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+  })();
+
+  /* ---------- Статистика посещений (GoatCounter, без cookie) ---------- */
+  (() => {
+    const code = SITE_CONFIG.goatcounter;
+    if (!/^[a-z0-9-]+$/i.test(code)) return;
+    const base = `https://${code}.goatcounter.com`;
+    const sc = document.createElement('script');
+    sc.async = true;
+    sc.src = 'https://gc.zgo.at/count.js';
+    sc.dataset.goatcounter = `${base}/count`;
+    document.head.append(sc);
+    // счётчик визитов в футере (нужна галочка «Allow adding visitor counts on your website» в настройках GoatCounter)
+    const out = $('#visits');
+    if (!out) return;
+    fetch(`${base}/counter/TOTAL.json`).then((r) => (r.ok ? r.json() : null)).then((j) => {
+      if (!j || !j.count) return;
+      out.textContent = ` · визитов: ${String(j.count).trim()}`;
+      out.hidden = false;
+    }).catch(() => {});
   })();
 
   /* ---------- Кнопка «Наверх» ---------- */

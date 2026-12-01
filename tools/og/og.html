@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<!-- Шаблон картинки-превью для соцсетей (og:image). Рендер: node tools/og/render.js -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Tektur:wght@700;900&display=block" />
+<style>
+  html, body { margin: 0; }
+  .og {
+    position: relative; width: 1200px; height: 630px; overflow: hidden;
+    background: #07050f url('../../assets/img/hero.webp') 70% 60% / cover no-repeat;
+    font-family: 'JetBrains Mono', monospace; color: #ece8f8;
+  }
+  .og::before {
+    content: ''; position: absolute; inset: 0;
+    background:
+      linear-gradient(90deg, rgba(7,5,15,.92) 0%, rgba(7,5,15,.55) 55%, rgba(7,5,15,.1) 100%),
+      repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px);
+  }
+  .og::after { /* HUD-уголки */
+    content: ''; position: absolute; inset: 26px; --c: rgba(216,180,254,.85);
+    background:
+      linear-gradient(var(--c),var(--c)) top left/40px 3px, linear-gradient(var(--c),var(--c)) top left/3px 40px,
+      linear-gradient(var(--c),var(--c)) top right/40px 3px, linear-gradient(var(--c),var(--c)) top right/3px 40px,
+      linear-gradient(var(--c),var(--c)) bottom left/40px 3px, linear-gradient(var(--c),var(--c)) bottom left/3px 40px,
+      linear-gradient(var(--c),var(--c)) bottom right/40px 3px, linear-gradient(var(--c),var(--c)) bottom right/3px 40px;
+    background-repeat: no-repeat;
+  }
+  .in { position: absolute; left: 80px; top: 120px; z-index: 1; }
+  .cmd { font-size: 26px; color: #b4abd0; }
+  .cmd b { color: #d946ef; font-weight: 500; }
+  h1 {
+    margin: 18px 0 0; font: 900 132px/1 'Tektur', sans-serif; color: #f5efff;
+    text-shadow: 0 0 10px rgba(168,85,247,.9), 0 0 40px rgba(217,70,239,.55);
+  }
+  h1 span { color: #a855f7; }
+  .lead { margin-top: 26px; font-size: 28px; color: #ece8f8; max-width: 760px; line-height: 1.45; }
+  .url {
+    position: absolute; left: 80px; bottom: 70px; z-index: 1;
+    font: 700 40px/1 'Tektur', sans-serif; color: #fff; letter-spacing: .01em;
+  }
+  .url .www { color: transparent; -webkit-text-stroke: 1.5px #a855f7; }
+  .url .tld { color: #22d3ee; text-shadow: 0 0 14px rgba(34,211,238,.8); }
+  .tag { position: absolute; right: 80px; bottom: 76px; z-index: 1; font-size: 22px; color: #b4abd0; }
+</style>
+</head>
+<body>
+  <div class="og" id="og">
+    <div class="in">
+      <div class="cmd"><b>~/pikazapps $</b> whoami</div>
+      <h1>xSEnK0<span>.sh</span></h1>
+      <div class="lead">Боты для Discord и Telegram, автоматизация, Minecraft/OpenComputers и self-hosting</div>
+    </div>
+    <div class="url"><span class="www">www.</span>pzapps<span class="tld">.uz</span></div>
+    <div class="tag">// PikaZapps · портфолио</div>
+  </div>
+</body>
+</html>
