@@ -88,10 +88,10 @@ if (typeof window === 'undefined') {
     // Discord ID (число, не ник): Discord → Настройки → Расширенные → «Режим разработчика»,
     // затем ПКМ по своему профилю → «Копировать ID пользователя».
     // Для живого статуса нужно один раз зайти на сервер Lanyard: https://discord.gg/lanyard
-    discordId: '',
+    discordId: '566193867611701289',
     // Код GoatCounter (статистика без cookie): регистрация на goatcounter.com,
     // код — это поддомен, например 'pzapps' для https://pzapps.goatcounter.com
-    goatcounter: '',
+    goatcounter: 'pzapps',
     // Владелец репозиториев для живых данных на карточках проектов
     githubUser: 'P1KaChU337',
   };
