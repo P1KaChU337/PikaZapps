@@ -595,12 +595,14 @@
             </a>
           </li>
           <li class="reveal contact-item contact-item--discord">
-            <a class="contact" href="https://discord.com/users/p1kachu337" target="_blank" rel="noopener" aria-label="Discord: p1kachu337">
+            <!-- строка-ссылка с кнопкой внутри: ссылка растянута на всю строку (::after), кнопка лежит поверх неё -->
+            <div class="contact">
               <img src="assets/discord-logo.png" alt="" width="36" height="36" loading="lazy" />
-              <span class="contact__name">Discord</span><span class="contact__dots" aria-hidden="true"></span>
-              <span class="contact__handle mono">p1kachu337<span class="contact__presence" hidden></span></span><span class="contact__arrow" aria-hidden="true">↗</span>
-            </a>
-            <button class="contact__copy mono" type="button" data-copy="p1kachu337" aria-label="Скопировать ник Discord p1kachu337">копировать</button>
+              <a class="contact__name contact__stretch" href="https://discord.com/users/p1kachu337" target="_blank" rel="noopener" aria-label="Discord: p1kachu337">Discord</a><span class="contact__dots" aria-hidden="true"></span>
+              <span class="contact__handle mono">p1kachu337<span class="contact__presence" hidden></span></span>
+              <button class="contact__copy mono" type="button" data-copy="p1kachu337" aria-label="Скопировать ник Discord p1kachu337">копировать</button>
+              <span class="contact__arrow" aria-hidden="true">↗</span>
+            </div>
           </li>
           <li class="reveal">
             <a class="contact" href="https://vk.com/p1kachu337" target="_blank" rel="noopener" aria-label="ВКонтакте: p1kachu337">

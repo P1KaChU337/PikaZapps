@@ -475,7 +475,7 @@ if (typeof window === 'undefined') {
     const id = SITE_CONFIG.discordId;
     if (!/^\d{15,21}$/.test(id)) return;
     const presence = $('.contact-item--discord .contact__presence');
-    const discordLink = $('.contact-item--discord .contact');
+    const discordLink = $('.contact-item--discord .contact__stretch');
     const hero = $('#hero-status');
     if (discordLink) discordLink.href = `https://discord.com/users/${id}`;
     const LABEL = { online: 'в сети', idle: 'отошёл', dnd: 'не беспокоить', offline: 'не в сети' };
